@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anshuman Hazarika Portfolio</title>
+<meta name="claude:search" content="A single-page portfolio website for a test automation engineer (SDET) working with Playwright and TypeScript. The hero shows a career laid out as a passing, replayable test run whose lines link to the work behind them, followed by searchable skills that reveal where each was used, experience timeline, projects, education, certifications and contact details. Sky-blue header band with a dark terminal-style test report panel. Also known as a personal resume site or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal website, confident and precise, like the engineer's own work
+   IDEA a Playwright test report: the career runs as a spec file and every line passes
+   PICTURE a large terminal panel running career.spec.ts, plus a UI to REST to Oracle route for the AI QA agent
+   COLOUR sky #4fb3e8 band, ink #10223a, white, orange #ff7a1a for the point that matters, pass green only on ticks
+   TYPE Outfit 600/700 display + Inter text, JetBrains Mono only inside the terminal
+   LAYOUT laptop: nav, sky band with name and figures across the top, terminal full width beneath; phone: stacked title, terminal, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#4a5b72,#a9bccf);--sky:light-dark(#4fb3e8,#123a5c);--skyink:light-dark(#10223a,#eaf5fd);--line:light-dark(#d7e3ee,#1f3550);--panel:light-dark(#f2f8fc,#102238);--org:#ff7a1a;--term:#0d1b2e;--pass:#3ccf7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);font-weight:700}
+h3{font-size:21px;font-weight:600}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink);border-bottom:1px solid color-mix(in srgb,var(--skyink) 14%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:Outfit,sans-serif;font-size:19px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--sky);color:var(--skyink);padding-top:clamp(28px,4vw,56px)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}
+.role{font-size:clamp(18px,2vw,22px);font-weight:500;margin:14px 0 0}
+.loc{margin:8px 0 0;opacity:.85}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--skyink);font-size:15px;cursor:pointer;background:transparent;color:inherit;font-family:inherit}
+.btn.pri{background:var(--org);border-color:var(--org);color:#10223a}
+.btn:focus-visible,nav a:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--skyink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid color-mix(in srgb,var(--skyink) 25%,transparent)}
+.figs strong{display:block;font-family:Outfit,sans-serif;font-size:clamp(30px,3.6vw,44px);line-height:1;white-space:nowrap}
+.figs span{font-size:14px;display:block;margin-top:6px;line-height:1.35}
+.term{margin-top:36px;background:var(--term);color:#d8e6f3;border-radius:14px 14px 0 0;box-shadow:0 -1px 0 #ffffff22 inset;font:14px/1.75 "JetBrains Mono",ui-monospace,monospace;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#16283f;font-family:Inter,sans-serif;font-size:13px;color:#9fb4c9}
+.bar i{width:12px;height:12px;border-radius:50%;background:#2c4563;flex:none}
+.bar i:first-child{background:var(--org)}
+.bar em{font-style:normal;margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run{padding:18px 20px 22px;overflow-x:auto}
+.run p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.run .d{color:#7f97b0}
+.run .s{color:#fff;font-weight:600;margin-top:8px}
+.run .ok::before{content:"✓ ";color:var(--pass);font-weight:600}
+.run .ok{padding-left:1.4em;text-indent:-1.4em}
+.run .ok b{color:#7f97b0;font-weight:400}
+.run .sum{margin-top:12px;color:var(--pass);font-weight:600}
+.run .sum span{color:#d8e6f3;font-weight:400}
+@media(prefers-reduced-motion:no-preference){.run .ok::before{animation:tick .4s both;animation-delay:calc(var(--i)*90ms)}@keyframes tick{from{opacity:0}}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 56px}
+.lede{font-size:19px;line-height:1.55;margin:0;max-width:70ch}
+.lede+.lede{margin-top:14px;font-size:17px;color:var(--soft)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px;margin-top:28px}
+.sk{padding:18px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:18px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.tags span.key{background:var(--org);border-color:var(--org);color:#10223a;font-weight:600}
+.alt{background:var(--panel)}
+.job{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:2px solid var(--ink)}
+.job:first-of-type{margin-top:28px}
+.when{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
+.where{color:var(--soft);font-size:15px;margin-top:4px}
+.job h3 small{display:block;font:500 16px/1.4 Inter,sans-serif;color:var(--soft);margin-top:6px;letter-spacing:0}
+.job ul,.proj ul{margin:14px 0 0;padding-left:1.1em}
+.job li,.proj li{margin:6px 0;max-width:72ch}
+.job li::marker,.proj li::marker{color:var(--org)}
+.flow{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.flow>p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.route div{position:relative;padding:44px 8px 0 0;font-size:14px;line-height:1.35}
+.route div::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:var(--sky)}
+.route div:last-child::before{right:auto;width:16px}
+.route div::after{content:"";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.route div:last-child::after{background:var(--org);border-color:var(--org)}
+.route b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.card{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.card .stack{font-size:14px;color:var(--soft);margin-top:8px}
+.card a.repo{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-top:8px;overflow-wrap:anywhere}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px;margin-top:28px}
+.cert{list-style:none;margin:0;padding:0}
+.cert li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.cert span{color:var(--soft);font-size:15px}
+.cert time{font-family:Outfit,sans-serif;font-weight:600;white-space:nowrap}
+.degree{padding-top:14px;border-top:2px solid var(--ink)}
+.degree p{margin:6px 0 0;color:var(--soft)}
+.contact{background:var(--term);color:#e8f1fa}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact .lede{color:#c3d3e3;margin-top:14px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;margin-top:32px}
+.cl div{padding:16px 0;border-top:1px solid #ffffff30}
+.cl span{display:block;font-size:14px;color:#9fb4c9}
+.cl a,.cl strong{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.contact .btn{border-color:#e8f1fa}
+.msg{font-size:14px;color:var(--pass);min-height:1.4em;margin:8px 0 0}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--org)}
+.bar button{margin-left:auto;flex:none;min-height:34px;padding:0 14px;border-radius:8px;border:1px solid #3a5676;background:#1e3551;color:#e8f1fa;font:600 13px Inter,sans-serif;cursor:pointer}
+.bar button:hover{background:#28456a}
+.bar button:focus-visible,.run .ok:focus-visible,.tags button:focus-visible,.route button:focus-visible,.hitlist button:focus-visible,.flowbar button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.run .ok{cursor:pointer;border-radius:4px;transition:background .15s}
+.run .ok:hover{background:#ffffff12}
+.run .ok::after{content:" ↗";color:#7f97b0;opacity:0;transition:opacity .15s}
+.run .ok:hover::after,.run .ok:focus-visible::after{opacity:1}
+.run .hide{visibility:hidden}
+.run .cur::before{content:"◌ ";color:var(--org)}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+.hero .hint{color:inherit;opacity:.8;margin:0;padding:10px 2px 0}
+.find{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:20px}
+.find input{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,340px)}
+.find input:focus-visible{outline:3px solid var(--org);outline-offset:1px}
+.find span{font-size:14px;color:var(--soft)}
+.tags button{font:14px Inter,sans-serif;padding:6px 12px;min-height:34px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.tags button:hover{border-color:var(--ink)}
+.tags button.key{background:color-mix(in srgb,var(--org) 22%,var(--bg));border-color:var(--org);font-weight:600}
+.tags button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sk.gone,.tags button.gone{display:none}
+.used{margin-top:24px;padding:20px 22px;border-radius:14px;background:var(--bg);border:2px solid var(--ink)}
+.used h3{font-size:19px}
+.used p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.hitlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hitlist button{display:block;width:100%;text-align:left;font:15px/1.45 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.hitlist button:hover{border-color:var(--ink)}
+.hitlist b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+li.hit{background:color-mix(in srgb,var(--org) 20%,transparent);border-radius:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--org) 20%,transparent)}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%,40%{background:color-mix(in srgb,var(--org) 30%,transparent)}}
+.route button{all:unset;box-sizing:border-box;display:block;position:relative;padding:44px 8px 6px 0;font-size:14px;line-height:1.35;cursor:pointer;border-radius:6px}
+.route button::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:var(--sky)}
+.route button:last-of-type::before{right:auto;width:16px}
+.route button::after{content:"";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);transition:background .2s,border-color .2s}
+.route button.on::after{background:var(--org);border-color:var(--org)}
+.route button.on b{color:var(--org)}
+.route b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+.tok{position:absolute;top:5px;left:0;width:24px;height:24px;border-radius:50%;background:var(--org);box-shadow:0 0 0 6px color-mix(in srgb,var(--org) 25%,transparent);transition:left .5s cubic-bezier(.3,.7,.3,1);pointer-events:none}
+.detail{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;min-height:4.5em}
+.flowbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.flowbar p{margin:0;font-size:14px;color:var(--soft)}
+.flowbar button{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.tok{transition:none}.flash{animation:none}html{scroll-behavior:auto}}
+@media(max-width:600px){.tok{display:none}.route button{padding:0 0 18px 34px}.route button::before{left:8px;right:auto;top:0;bottom:0;width:4px;height:auto}.route button:last-of-type::before{display:none}.route button::after{top:0}}
+/* polish */
+.term{border-radius:16px 16px 0 0;box-shadow:0 -20px 60px -30px #10223a88}
+.tbody{display:grid;grid-template-columns:minmax(0,1fr) 270px}
+.rep{border-left:1px solid #ffffff14;padding:22px 22px 24px;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:20px;background:#0f2036}
+.ring{--p:100;width:132px;height:132px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:conic-gradient(var(--pass) calc(var(--p)*1%),#24405f 0);transition:background .2s}
+.ring>div{width:104px;height:104px;border-radius:50%;background:#0f2036;display:grid;place-content:center;text-align:center}
+.ring strong{font:700 28px/1 Outfit,sans-serif;color:#fff}
+.ring span{font-size:13px;color:var(--pass);margin-top:4px}
+.rep dl{margin:0;display:grid;gap:0}
+.rep dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff14;font-size:13px}
+.rep dt{color:#7f97b0}
+.rep dd{margin:0;color:#e8f1fa;font-weight:600;text-align:right}
+.tfoot{padding:10px 20px;background:#16283f;color:#9fb4c9;font:13px Inter,sans-serif;border-top:1px solid #ffffff10}
+.hero h1{max-width:12ch}
+.figs strong{color:var(--skyink)}
+.figs div:nth-child(2) strong{color:light-dark(#10223a,var(--org))}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 56px;align-items:end;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.head p{margin:0;font-size:18px;color:var(--soft);max-width:56ch}
+.glance{margin:24px 0 0;display:grid;gap:0}
+.glance div{padding:12px 0;border-top:1px solid var(--line)}
+.glance dt{font-size:13px;color:var(--soft)}
+.glance dd{margin:2px 0 0;font-weight:600}
+.lede:first-child{font-family:Outfit,sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.skills{gap:16px;margin-top:24px}
+.sk{background:var(--bg);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,transform .2s}
+.sk:hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--line))}
+.sk h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sk h3 small{font:600 13px Inter,sans-serif;color:var(--soft);background:var(--panel);border-radius:999px;padding:2px 9px}
+#jobs{margin-top:8px;border-left:3px solid var(--line);margin-left:9px}
+.job{position:relative;border-top:0;padding:30px 0 30px 34px}
+.job:first-of-type{margin-top:0}
+.job+.job{border-top:1px solid var(--line)}
+.job::before{content:"";position:absolute;left:-12px;top:36px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.job:first-of-type::before{background:var(--org);border-color:var(--org);box-shadow:0 0 0 6px color-mix(in srgb,var(--org) 25%,transparent)}
+.now{font:600 12px/1 Inter,sans-serif;font-style:normal;letter-spacing:0;vertical-align:middle;margin-left:10px;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--pass) 22%,var(--bg));color:light-dark(#0e6b38,#7de3a7)}
+.proj{gap:20px}
+.card{border-radius:16px;padding:28px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #10223a66;border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+.card h3{font-size:23px}
+.card .stack{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:8px;background:var(--panel)}
+.edu{margin-top:28px}
+.degree{padding:24px;border:1px solid var(--line);border-top:4px solid var(--sky);border-radius:14px;align-self:start}
+.cert li{padding:16px 0}
+.cert li:first-child{border-top:0}
+.contact .wrap{position:relative}
+.cl div{padding:18px 0}
+.cl a{text-decoration-color:#ffffff55;text-underline-offset:4px}
+.cl a:hover{text-decoration-color:var(--org)}
+@media(prefers-reduced-motion:reduce){.card,.sk{transition:none}.card:hover{transform:none}}
+@media(max-width:900px){.tbody{grid-template-columns:minmax(0,1fr)}.rep{border-left:0;border-top:1px solid #ffffff14;flex-direction:row;align-items:center;flex-wrap:wrap}.rep dl{flex:1 1 220px}.ring{margin:0}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.job{padding-left:24px}.rep{padding:16px}.ring{width:104px;height:104px}.ring>div{width:82px;height:82px}.ring strong{font-size:22px}}
+footer{background:var(--term);color:#7f97b0;font-size:14px;border-top:1px solid #ffffff1a;padding:18px max(5vw,16px)}
+@media(max-width:900px){.top,.grid2,.edu{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{gap:0 16px}nav b{width:100%}.job{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 18px 34px}.route div::before{left:8px;right:auto;top:0;bottom:0;width:4px;height:auto}.route div:last-child::before{display:none}.route div::after{top:0}.run{font-size:13px;padding:14px}.cert li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<b>Anshuman Hazarika</b>
+<a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band" style="padding-bottom:0">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Anshuman Prasad Hazarika</h1>
+<p class="role">Test Automation Engineer. Playwright, TypeScript and AI-assisted QA.</p>
+<p class="loc">Bengaluru, Karnataka</p>
+<div class="cta">
+<a class="btn pri" href="#contact">Get in touch</a>
+<a class="btn" href="https://github.com/Ahazarika52" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://linkedin.com/in/anshuman-prasad-hazarika-69984111b" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div>
+<div class="figs">
+<div><strong>3+ yrs</strong><span>test automation experience</span></div>
+<div><strong>70%</strong><span>of a legacy Katalon suite moved to Playwright</span></div>
+<div><strong>3</strong><span>biologics workflows covered for Pfizer</span></div>
+<div><strong>12+</strong><span>branches covered by shared test layers</span></div>
+</div>
+</div>
+
+<div class="term" aria-label="Career summary shown as a passing Playwright test run">
+<div class="bar"><i></i><i></i><i></i><em>npx playwright test career.spec.ts</em><button type="button" id="rerun">▶ Run again</button></div>
+<div class="tbody">
+<div class="run" id="run"></div>
+<aside class="rep" aria-label="Run summary">
+<div class="ring" id="ring"><div><strong id="ringn">9/9</strong><span>passed</span></div></div>
+<dl>
+<div><dt>Stack</dt><dd>Playwright + TypeScript</dd></div>
+<div><dt>Environments</dt><dd>DEV · QA · UAT</dd></div>
+<div><dt>Enterprise client</dt><dd>Pfizer</dd></div>
+<div><dt>Experience</dt><dd>3+ years</dd></div>
+</dl>
+</aside>
+</div>
+<div class="tfoot">Click any passing test to jump to the work behind it.</div>
+</div>
+</header>
+
+<section id="about" class="band"><div class="wrap grid2">
+<div>
+<h2>About</h2>
+<dl class="glance">
+<div><dt>Based in</dt><dd>Bengaluru, Karnataka</dd></div>
+<div><dt>Current role</dt><dd>Test Engineer 1, Elucidata</dd></div>
+<div><dt>Core stack</dt><dd>Playwright, TypeScript, Oracle SQL</dd></div>
+<div><dt>Edge</dt><dd>AI-assisted testing</dd></div>
+</dl>
+</div>
+<div>
+<p class="lede">Test Automation Engineer with 3+ years of experience delivering Playwright and TypeScript automation for enterprise clients, including Pfizer.</p>
+<p class="lede">I led the migration of 70% of a legacy Katalon suite to an open-source Playwright stack, and architected an AI-driven QA agent that generates UI, API and Oracle SQL regression tests against real backends. My strengths are Page Object Model framework design, SSO and session handling, API and database validation, and JMeter performance testing across DEV, QA and UAT environments, with an early-adopter edge in AI-assisted testing using Playwright MCP, GitHub Copilot and Claude Code.</p>
+</div>
+</div></section>
+
+<section id="skills" class="band alt"><div class="wrap">
+<div class="head"><h2>Skills</h2><p>Playwright and TypeScript at the core, with API, database, authentication and performance testing around them.</p></div>
+<div class="find"><input id="q" type="search" placeholder="Search skills, e.g. Oracle" aria-label="Search skills" autocomplete="off"><span id="qcount"></span></div>
+<p class="hint">Pick a skill to see where it shows up in my experience, projects and certifications.</p>
+<div class="used" id="used" hidden></div>
+<div class="skills" id="skills-list"></div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+<div class="head"><h2>Experience</h2><p>Three-plus years of QA, from internships testing booking portals to enterprise automation for Pfizer.</p></div>
+<div id="jobs"></div>
+</div></section>
+
+<section id="projects" class="band alt"><div class="wrap">
+<div class="head"><h2>Projects</h2><p>Where AI meets test automation: agents and workflows that write, run and validate tests.</p></div>
+<div class="proj">
+<article class="card" id="proj-ai">
+<h3>AI-Assisted Playwright Test Automation</h3>
+<p class="stack">Playwright, TypeScript, Playwright MCP, Claude Code</p>
+<ul>
+<li>Built a Playwright and TypeScript automation framework using the Page Object Model, with reusable page classes and end-to-end test conventions.</li>
+<li>Created a Claude Code test-writing workflow using Playwright MCP to explore live pages, select accessible locators, scaffold tests, and validate them through execution.</li>
+<li>Documented locator priorities, test structure, and failure-troubleshooting practices to support consistent, maintainable test development.</li>
+</ul>
+<a class="repo" href="https://github.com/Ahazarika52/AI_Playwright_Automation" target="_blank" rel="noopener">github.com/Ahazarika52/AI_Playwright_Automation</a>
+</article>
+<article class="card" id="qa">
+<h3>qa-v4: four-phase AI QA agent</h3>
+<p class="stack">Built at Elucidata for Pfizer. Playwright, TypeScript, Oracle SQL</p>
+<ul>
+<li>Analyzes React/GSP source code and maps how each UI action flows to REST calls and Oracle data.</li>
+<li>Generates Playwright and SQL regression tests that run against real backends.</li>
+<li>Uses runtime SQL eligibility discovery, HTTP-based test-data seeding, and before/after Oracle state snapshots.</li>
+</ul>
+<div class="flow">
+<div class="flowbar"><p>What the agent traces. Pick a stop.</p><button type="button" id="play">▶ Trace</button></div>
+<div class="route" id="route"><span class="tok" id="tok"></span></div>
+<p class="detail" id="detail" aria-live="polite"></p>
+</div>
+</article>
+</div>
+</div></section>
+
+<section id="education" class="band"><div class="wrap">
+<div class="head"><h2>Education and certifications</h2><p>An engineering degree, followed by focused training in Playwright, Katalon and Selenium.</p></div>
+<div class="edu">
+<div class="degree">
+<h3>B.Tech. in Civil Engineering</h3>
+<p>Tezpur Central University, Tezpur, Assam</p>
+<p>2018 to 2022</p>
+</div>
+<ul class="cert" id="certs"></ul>
+</div>
+</div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+<h2>Let's talk about your test strategy</h2>
+<p class="lede">Open to SDET and test automation roles. The quickest way to reach me is by email.</p>
+<div class="cl">
+<div><span>Email</span><a href="mailto:ahazarika52@gmail.com">ahazarika52@gmail.com</a></div>
+<div><span>Phone</span><strong>+91 86382 42709</strong></div>
+<div><span>LinkedIn</span><a href="https://linkedin.com/in/anshuman-prasad-hazarika-69984111b" target="_blank" rel="noopener">anshuman-prasad-hazarika</a></div>
+<div><span>GitHub</span><a href="https://github.com/Ahazarika52" target="_blank" rel="noopener">github.com/Ahazarika52</a></div>
+</div>
+<div class="cta"><button class="btn pri" id="copy" type="button">Copy email address</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div></section>
+<footer>Anshuman Prasad Hazarika · Test Automation Engineer · Bengaluru</footer>
+
+<script>
+{
+const runLines=[
+["d","Running tests using 1 worker"],
+["s","career.spec.ts › Elucidata Data Consulting (Client: Pfizer)"],
+["ok","migrates 70% of the legacy Katalon suite to Playwright + TypeScript","job-0"],
+["ok","architects qa-v4, an AI QA agent generating Playwright and SQL regression tests","qa"],
+["ok","covers 3 biologics workflows across 12+ branches with shared pages/, api/, db/ layers","job-0"],
+["ok","handles SSO with storageState and session reuse across DEV, QA, UAT","job-0"],
+["ok","stabilizes flaky login flows","job-0"],
+["s","career.spec.ts › Internships"],
+["ok","runs JMeter load tests and reports response-time bottlenecks <b>Folkstate Travels</b>","job-2"],
+["ok","validates Spring Boot REST APIs with Postman <b>Folkstate Travels</b>","job-2"],
+["ok","writes functional test cases and logs defects in Jira <b>AIG Foods</b>","job-1"],
+["ok","explores live pages with Playwright MCP and Claude Code <b>side project</b>","proj-ai"]
+];
+const runEl=document.getElementById('run');
+const total=runLines.filter(l=>l[0]==='ok').length;
+const ringEl=document.getElementById('ring'),ringN=document.getElementById('ringn');
+const ring=k=>{ringEl.style.setProperty('--p',k/total*100);ringN.textContent=`${k}/${total}`;};
+ring(total);
+let n=0;
+runEl.innerHTML=runLines.map(([c,t,to])=>c==='ok'?`<p class="ok" tabindex="0" role="link" data-to="${to}" style="--i:${n++}">${t}</p>`:`<p class="${c}">${t}</p>`).join('')+`<p class="sum"><span id="passed">${total}</span> passed <span>· 3+ years · Bengaluru</span></p>`;
+runEl.querySelector('.d').textContent=`Running ${total} tests using 1 worker`;
+const go=id=>{const el=document.getElementById(id);if(!el)return;el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');};
+runEl.addEventListener('click',e=>{const l=e.target.closest('.ok');if(l)go(l.dataset.to);});
+runEl.addEventListener('keydown',e=>{const l=e.target.closest('.ok');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(l.dataset.to);}});
+let timer=null;
+document.getElementById('rerun').addEventListener('click',()=>{
+clearInterval(timer);
+const rows=[...runEl.children];rows.forEach(r=>r.classList.add('hide'));ring(0);
+const passed=document.getElementById('passed');let i=0,ok=0;
+timer=setInterval(()=>{
+const r=rows[i];if(!r){clearInterval(timer);return;}
+r.classList.remove('hide');
+if(r.classList.contains('ok')){ok++;passed.textContent=ok;ring(ok);}
+if(r.classList.contains('sum'))passed.textContent=total;
+i++;
+},matchMedia('(prefers-reduced-motion: reduce)').matches?0:220);
+});
+
+const key=new Set(['Playwright','TypeScript','Page Object Model (POM)','Oracle SQL','Apache JMeter','Playwright MCP','SSO']);
+const skills=[
+["Test automation",["Playwright","TypeScript","JavaScript","End-to-end testing","Cross-browser testing","Headless testing"]],
+["Frameworks and architecture",["Page Object Model (POM)","Reusable test utilities","Shared UI/API/database layers","Environment-based configuration"]],
+["API and database testing",["Playwright API testing","Postman","REST","CRUD","Oracle SQL","SQL","MongoDB","Database state validation"]],
+["Authentication and data",["SSO","storageState","Session reuse","Token handling","HTTP-based test-data seeding"]],
+["Performance testing",["Apache JMeter","Load testing","Soak and endurance testing","Response-time analysis"]],
+["AI-assisted testing",["AI QA agents","Playwright MCP","GitHub Copilot","AI-assisted test generation and debugging"]],
+["Languages and tools",["Python","Pytest","Java","JSON","Git","GitHub","Jira","Confluence","VS Code","IntelliJ"]],
+["Testing types",["UI","API","Regression","Functional","Database","Exploratory","WebSocket authentication"]]
+];
+document.getElementById('skills-list').innerHTML=skills.map(([h,t])=>`<div class="sk"><h3>${h}<small>${t.length}</small></h3><div class="tags">${t.map(x=>`<button type="button" aria-pressed="false"${key.has(x)?' class="key"':''}>${x.replace(/&/g,'&amp;')}</button>`).join('')}</div></div>`).join('');
+
+const jobs=[
+{when:"Oct 2023 – Present",where:"Client: Pfizer",co:"Elucidata Data Consulting",role:"Test Engineer 1",pts:[
+"Led migration of legacy Katalon tests to Playwright with TypeScript, migrating 70% of the suite and supporting a transition to an open-source automation stack.",
+"Architected a four-phase AI QA agent (qa-v4) to analyze React/GSP source code, map UI-to-REST-to-Oracle workflows, and generate Playwright and SQL regression tests against real backends.",
+"Built shared pages/, api/, and db/ test layers with runtime SQL eligibility discovery, HTTP-based test-data seeding, and before/after Oracle state snapshots; delivered coverage for 3 biologics workflows across 12+ branches.",
+"Designed Page Object Models and reusable utilities for complex workflows and dynamic grid tables, reducing duplication and improving maintainability.",
+"Implemented SSO authentication with storageState, session reuse, and token handling across DEV, QA, and UAT environments; investigated flaky tests and stabilized login flows.",
+"Configured Playwright reporting, created Postman CRUD test suites, and performed database validation using Python notebooks.",
+"Tested WebSocket authentication and collaborated with the SageMaker team to investigate notebook instance issues related to cloud infrastructure costs."]},
+{when:"Feb 2023 – Apr 2023",where:"Remote",co:"AIG Foods Pvt. Ltd.",role:"QA Intern, Online B2B Food Booking Portal",pts:[
+"Developed and executed functional and front-end test cases; reported defects in Jira with reproduction steps and severity details.",
+"Supported sprint test planning and validated feature releases against acceptance criteria."]},
+{when:"Jul 2022 – Dec 2022",where:"Guwahati, Assam",co:"Folkstate Travels",role:"QA Intern, Flight Booking & Inventory Portal",pts:[
+"Tested flight booking flows, field validation, and end-to-end data propagation into the My Bookings module.",
+"Ran JMeter load tests, identified response-time bottlenecks, and shared findings with the development team.",
+"Tested Spring Boot REST APIs using Postman, validating CRUD operations, HTTP response codes, and payload structure."]}
+];
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<article class="job" id="job-${i}"><div><div class="when">${j.when}</div><div class="where">${j.where}</div></div><div><h3>${j.co}${i===0?'<em class="now">Current</em>':''}<small>${j.role}</small></h3><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></article>`).join('');
+
+const certs=[
+["Playwright JS/TS Automation Testing from Scratch & Framework","Udemy","2024"],
+["Complete Katalon Studio Training","Udemy","2023"],
+["Software Testing with Java Automation (Selenium)","QSpider, Bengaluru","2023"],
+["Software Development Life Cycle (SDLC)","LinkedIn Learning","Jan–Feb 2023"],
+["Introduction to Career Skills in Software Development","LinkedIn Learning","Feb–Mar 2023"]
+];
+document.getElementById('certs').innerHTML=certs.map(([t,o,y])=>`<li><div>${t.replace(/&/g,'&amp;')}<br><span>${o}</span></div><time>${y}</time></li>`).join('');
+
+// skills: search and where-used
+const alias={"Page Object Model (POM)":"Page Object Model","Apache JMeter":"JMeter","Load testing":"load test","Soak and endurance testing":"soak","Response-time analysis":"response-time","Oracle SQL":"Oracle","Database state validation":"database validation|Oracle state","AI QA agents":"AI QA agent|AI-driven QA","Playwright API testing":"API","Shared UI/API/database layers":"pages/, api/, and db/","Reusable test utilities":"reusable utilities","End-to-end testing":"end-to-end","HTTP-based test-data seeding":"test-data seeding","Session reuse":"session reuse","Token handling":"token handling","WebSocket authentication":"WebSocket","AI-assisted test generation and debugging":"Claude Code|AI-assisted|scaffold tests","Regression":"regression","Functional":"functional","Exploratory":"explore","Environment-based configuration":"DEV, QA, and UAT"};
+const esc=t=>t.replace(/[.*+?^${}()[\]\\]/g,'\\$&');
+const pat=x=>new RegExp((alias[x]||x).split('|').map(a=>'(^|[^A-Za-z])'+esc(a)+'(?![A-Za-z])').join('|'),'i');
+const src=[];
+document.querySelectorAll('#jobs li,#projects li').forEach(li=>{const a=li.closest('article');src.push({li,where:a.id?.startsWith('job')?a.querySelector('h3').firstChild.textContent:a.querySelector('h3').textContent});});
+document.querySelectorAll('#certs li').forEach(li=>src.push({li,where:'Certification'}));
+src.forEach((o,i)=>{o.li.id=o.li.id||'pt-'+i;});
+const used=document.getElementById('used');
+const tagBtns=[...document.querySelectorAll('#skills-list .tags button')];
+const clearHits=()=>document.querySelectorAll('li.hit').forEach(l=>l.classList.remove('hit'));
+const pick=btn=>{
+const was=btn.getAttribute('aria-pressed')==='true';
+tagBtns.forEach(b=>b.setAttribute('aria-pressed','false'));clearHits();
+if(was){used.hidden=true;return;}
+btn.setAttribute('aria-pressed','true');
+const name=btn.textContent,re=pat(name);
+const hits=src.filter(o=>re.test(o.li.textContent));
+hits.forEach(o=>o.li.classList.add('hit'));
+const h=document.createElement('h3');h.textContent=name;
+const p=document.createElement('p');
+p.textContent=hits.length?`Shows up in ${hits.length} place${hits.length>1?'s':''}. Pick one to jump to it.`:'Listed in my technical skills; no single resume bullet names it.';
+const ul=document.createElement('ul');ul.className='hitlist';
+hits.forEach(o=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';const w=document.createElement('b');w.textContent=o.where;b.append(w,o.li.textContent.trim());b.addEventListener('click',()=>{o.li.scrollIntoView({block:'center'});o.li.classList.remove('flash');void o.li.offsetWidth;o.li.classList.add('flash');});li.append(b);ul.append(li);});
+used.replaceChildren(h,p,ul);used.hidden=false;
+};
+tagBtns.forEach(b=>b.addEventListener('click',()=>pick(b)));
+const q=document.getElementById('q'),qc=document.getElementById('qcount');
+q.addEventListener('input',()=>{
+const v=q.value.trim().toLowerCase();let shown=0;
+document.querySelectorAll('#skills-list .sk').forEach(g=>{
+const gm=g.querySelector('h3').textContent.toLowerCase().includes(v);let any=0;
+g.querySelectorAll('button').forEach(b=>{const m=!v||gm||b.textContent.toLowerCase().includes(v);b.classList.toggle('gone',!m);if(m)any++;});
+g.classList.toggle('gone',!any);shown+=any;
+});
+qc.textContent=v?(shown?`${shown} match${shown>1?'es':''}`:'No matching skill. Try Playwright, SQL or JMeter.'):'';
+});
+
+// qa-v4 route
+const stops=[
+["Source","React/GSP code","Analyzes React/GSP source code to map each workflow from UI action to REST call to Oracle data."],
+["UI","pages/ layer","Page Object Models and reusable utilities for complex workflows and dynamic grid tables, kept in a shared pages/ layer."],
+["REST","api/ layer","A shared api/ layer covers the REST calls behind each screen, with HTTP-based test-data seeding."],
+["Oracle","db/ layer and state snapshots","Runtime SQL eligibility discovery and before/after Oracle state snapshots in the db/ layer, so generated Playwright and SQL regression tests check real backends."]
+];
+const route=document.getElementById('route'),tok=document.getElementById('tok'),detail=document.getElementById('detail');
+route.insertAdjacentHTML('beforeend',stops.map(([b,t],i)=>`<button type="button" data-i="${i}"><b>${b}</b>${t}</button>`).join(''));
+const stopBtns=[...route.querySelectorAll('button')];
+const setStop=i=>{stopBtns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i);});tok.style.left=stopBtns[i].offsetLeft-2+'px';detail.textContent=stops[i][2];};
+stopBtns.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(ptimer);setStop(i);}));
+let ptimer=null;
+document.getElementById('play').addEventListener('click',()=>{clearInterval(ptimer);let i=0;setStop(0);ptimer=setInterval(()=>{i++;if(i>=stops.length){clearInterval(ptimer);return;}setStop(i);},1400);});
+setStop(3);
+const ro=new ResizeObserver(()=>{const on=stopBtns.findIndex(b=>b.classList.contains('on'));if(on>=0)tok.style.left=stopBtns[on].offsetLeft-2+'px';});ro.observe(route);
+
+// nav: current section
+const navLinks=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(sec=>io.observe(sec));
+
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText('ahazarika52@gmail.com');msg.textContent='Email address copied.';}
+catch(e){msg.textContent='Copy was blocked here. The address is ahazarika52@gmail.com';}
+});
+}
+</script>
+</body>
+</html>
